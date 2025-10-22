@@ -1,0 +1,30 @@
+<!doctype html><html><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net"/>
+<style>body{font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;padding:20px;max-width:900px;margin:auto}</style>
+<title>App</title></head><body>
+<h1 class="h4">App Scaffolding</h1>
+<p>Brief:</p>
+<pre>Your assigned company: Chubb Limited (CB), CIK 0000896159.
+
+Fetch https://data.sec.gov/api/xbrl/companyconcept/CIK0000896159/dei/EntityCommonStockSharesOutstanding.json (set a descriptive User-Agent per SEC guidance).
+Read `.entityName`. Filter `.units.shares[]` for entries whose `fy` &gt; &quot;2020&quot; and
+includes a numeric `val`.
+Save `data.json` with this structure:
+`{&quot;entityName&quot;: &quot;Chubb Limited&quot;, &quot;max&quot;: {&quot;val&quot;: ..., &quot;fy&quot;: ...}, &quot;min&quot;: {&quot;val&quot;: ..., &quot;fy&quot;: ...}}`
+where `max` and `min` refer to the highest and lowest `.val`. Break ties however you like.
+
+Render a visually appealing `index.html` where:
+- `&lt;title&gt;` and `&lt;h1&gt;` must include the live `entityName`.
+- The max/min figures are clearly marked with these IDs:
+  `share-entity-name`,
+  `share-max-value`, `share-max-fy`,
+  `share-min-value`, `share-min-fy`.
+
+If the page is opened as `index.html?CIK=0001018724` (or any other 10-digit CIK),
+`fetch()` from the SEC endpoint for that CIK using any proxy, e.g. AIPipe,
+replace every ID listed above and the title and H1 without reloading the page.
+
+Also commit the attachment uid.txt as-is.</pre>
+</body></html>
